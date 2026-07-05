@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelapa Seger — Website Usaha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F1E4;
+    --paper:#FFFDF8;
+    --forest:#163526;
+    --forest-soft:#1F4A35;
+    --leaf:#5AA648;
+    --leaf-bright:#8DC63F;
+    --sky:#2E6FED;
+    --honey:#E4A233;
+    --lime-nipis:#B6D94C;
+    --ink:#20291F;
+    --line: rgba(22,53,38,0.14);
+    --shadow: 0 18px 40px rgba(22,53,38,0.12);
+    --sidebar-w: 268px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3,.display{ font-family:'Baloo 2', sans-serif; line-height:1.1; color:var(--forest); }
+  .mono{ font-family:'Space Mono', monospace; }
+
+  /* ---------- LAYOUT ---------- */
+  .app{ display:flex; min-height:100vh; }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:var(--sidebar-w);
+    background:var(--forest);
+    color:var(--cream);
+    position:fixed;
+    top:0; left:0; bottom:0;
+    padding:26px 18px;
+    overflow-y:auto;
+    z-index:100;
+    transition:transform .25s ease;
+  }
+  .sidebar-logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Baloo 2'; font-weight:700; font-size:1.15rem;
+    padding:6px 10px 22px;
+    border-bottom:1px solid rgba(246,241,228,0.14);
+    margin-bottom:18px;
+  }
+  .sidebar-logo .mark{
+    width:36px; height:36px; border-radius:50%;
+    background:rgba(246,241,228,0.12);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.15rem;
+  }
+  .sidebar nav a{
+    display:flex; align-items:center; gap:12px;
+    padding:11px 14px;
+    border-radius:12px;
+    font-size:0.88rem;
+    font-weight:600;
+    color:rgba(246,241,228,0.72);
+    margin-bottom:4px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .sidebar nav a .num{
+    font-family:'Space Mono';
+    font-size:0.68rem;
+    opacity:0.6;
+  }
+  .sidebar nav a:hover{ background:rgba(246,241,228,0.08); color:var(--cream); }
+  .sidebar nav a.active{ background:var(--leaf); color:var(--forest); }
+  .sidebar-foot{
+    margin-top:22px; padding-top:18px;
+    border-top:1px solid rgba(246,241,228,0.14);
+    font-size:0.74rem; color:rgba(246,241,228,0.5);
+  }
+
+  .sidebar-toggle{
+    display:none;
+    position:fixed; top:16px; left:16px; z-index:200;
+    background:var(--forest); color:var(--cream);
+    border:none; width:44px; height:44px; border-radius:12px;
+    font-size:1.3rem; cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  .sidebar-overlay{
+    display:none;
+    position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:90;
+  }
+
+  /* MAIN */
+  main{
+    margin-left:var(--sidebar-w);
+    flex:1;
+    padding:0;
+    max-width:calc(100% - var(--sidebar-w));
+  }
+  .topbar{
+    background:rgba(246,241,228,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:18px 44px;
+    position:sticky; top:0; z-index:40;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .topbar h1{ font-size:1.15rem; }
+  .topbar .btn-wa{
+    background:var(--forest); color:var(--cream);
+    padding:10px 20px; border-radius:999px;
+    font-weight:700; font-size:0.85rem;
+  }
+
+  section{ padding:64px 44px; border-bottom:1px dashed var(--line); scroll-margin-top:80px; }
+  section:last-child{ border-bottom:none; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono'; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--leaf); background:rgba(90,166,72,0.1);
+    border:1px solid rgba(90,166,72,0.3);
+    padding:6px 14px; border-radius:999px; margin-bottom:16px;
+  }
+  .section-head{ max-width:640px; margin-bottom:36px; }
+  .section-head h2{ font-size:clamp(1.6rem,2.6vw,2.1rem); font-weight:700; }
+  .section-head p{ margin-top:10px; color:var(--forest-soft); font-size:0.98rem; }
+
+  .placeholder-note{
+    background:rgba(228,162,51,0.12);
+    border:1px dashed var(--honey);
+    color:#8a5f14;
+    font-size:0.82rem;
+    padding:10px 14px;
+    border-radius:10px;
+    margin-top:10px;
+    font-family:'Space Mono';
+  }
+
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:22px; box-shadow:0 6px 16px rgba(22,53,38,0.05);
+  }
+  .grid{ display:grid; gap:18px; }
+  .grid-2{ grid-template-columns:repeat(2,1fr); }
+  .grid-3{ grid-template-columns:repeat(3,1fr); }
+  .grid-4{ grid-template-columns:repeat(4,1fr); }
+
+  /* PENGENALAN */
+  .hero-flex{ display:flex; gap:36px; align-items:center; flex-wrap:wrap; }
+  .hero-flex .txt{ flex:1; min-width:280px; }
+  .hero-flex img{ flex:1; min-width:280px; border-radius:20px; box-shadow:var(--shadow); }
+  .badge-trio{ display:flex; gap:12px; margin-top:22px; flex-wrap:wrap; }
+  .badge-trio div{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:10px 14px; font-size:0.8rem; font-weight:600; color:var(--forest-soft);
+  }
+  .moto-strip{
+    margin-top:28px; background:var(--forest); color:var(--cream);
+    border-radius:16px; padding:22px 26px; font-family:'Baloo 2'; font-size:1.2rem; font-weight:600;
+  }
+  .moto-strip span{ display:block; margin-top:8px; font-size:0.75rem; font-family:'Space Mono'; color:rgba(246,241,228,0.6); }
+
+  /* PRICELIST (receipt) */
+  .receipt{
+    background:var(--paper); border-radius:14px; max-width:520px;
+    box-shadow:var(--shadow); padding:30px 30px 24px; position:relative;
+  }
+  .receipt-head{ text-align:center; border-bottom:1.5px dashed var(--line); padding-bottom:14px; margin-bottom:14px; }
+  .receipt-head .rk-name{ font-family:'Baloo 2'; font-weight:800; font-size:1.3rem; color:var(--forest); }
+  .receipt-head .rk-sub{ font-family:'Space Mono'; font-size:0.7rem; color:var(--forest-soft); margin-top:6px; letter-spacing:0.08em; }
+  .receipt-row{ display:flex; justify-content:space-between; gap:14px; padding:14px 0; border-bottom:1px dashed var(--line); }
+  .receipt-row:last-of-type{ border-bottom:none; }
+  .receipt-row .flavor-tag{ width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0; }
+  .flavor-original{ background:rgba(90,166,72,0.16); }
+  .flavor-nipis{ background:rgba(182,217,76,0.28); }
+  .flavor-madu{ background:rgba(228,162,51,0.2); }
+  .receipt-item h3{ font-size:0.95rem; font-weight:700; color:var(--forest); }
+  .receipt-item p{ font-size:0.8rem; color:var(--forest-soft); margin-top:2px; }
+  .receipt-price{ font-family:'Space Mono'; font-weight:700; color:var(--forest); align-self:center; white-space:nowrap; }
+  .nib-strip{ text-align:center; margin-top:18px; font-family:'Space Mono'; font-size:0.72rem; color:var(--forest-soft); background:var(--cream); border-radius:10px; padding:10px; }
+
+  /* DOKUMENTASI / DATABASE */
+  .video-slot{
+    aspect-ratio:16/9; background:var(--forest); border-radius:14px;
+    display:flex; align-items:center; justify-content:center; color:rgba(246,241,228,0.6);
+    font-size:0.8rem; font-family:'Space Mono'; text-align:center; padding:16px;
+  }
+  .db-table{ width:100%; border-collapse:collapse; background:var(--paper); border-radius:14px; overflow:hidden; }
+  .db-table th, .db-table td{ padding:14px 16px; text-align:left; font-size:0.85rem; border-bottom:1px solid var(--line); }
+  .db-table th{ background:var(--forest); color:var(--cream); font-family:'Space Mono'; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; }
+
+  /* ECOMMERCE */
+  .ecom-card{ text-align:center; padding:26px 16px; }
+  a.ecom-card{ display:block; transition:transform .15s ease, border-color .15s ease; }
+  a.ecom-card:hover{ transform:translateY(-3px); border-color:var(--leaf); }
+  .ecom-card .logo-txt{ font-family:'Baloo 2'; font-weight:700; font-size:1.05rem; color:var(--forest); }
+  .ecom-card .status{ margin-top:10px; font-family:'Space Mono'; font-size:0.7rem; color:var(--leaf); }
+  .flow-steps{ display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; }
+  .flow-step{ flex:1; min-width:150px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .flow-step .n{ font-family:'Space Mono'; color:var(--leaf); font-weight:700; }
+
+  /* LINKTREE MOCKUP */
+  .linktree-phone{
+    max-width:340px; margin:0 auto; background:var(--forest); border-radius:34px;
+    padding:34px 20px; box-shadow:var(--shadow); text-align:center;
+  }
+  .linktree-phone .avatar{ width:70px; height:70px; border-radius:50%; background:var(--cream); margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
+  .linktree-phone h3{ color:var(--cream); font-size:1.05rem; }
+  .linktree-phone p{ color:rgba(246,241,228,0.6); font-size:0.78rem; margin-top:4px; font-family:'Space Mono'; }
+  .linktree-links{ margin-top:22px; display:flex; flex-direction:column; gap:10px; }
+  .linktree-links a{
+    background:rgba(246,241,228,0.1); color:var(--cream);
+    border:1px solid rgba(246,241,228,0.2); border-radius:999px;
+    padding:13px 18px; font-weight:600; font-size:0.85rem;
+    display:flex; align-items:center; justify-content:flex-start; gap:10px;
+    text-align:left;
+  }
+  .linktree-links a:hover{ background:var(--leaf); color:var(--forest); }
+  .linktree-group-label{
+    margin-top:22px; margin-bottom:10px;
+    text-align:left;
+    font-family:'Space Mono'; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:rgba(246,241,228,0.55);
+  }
+  .linktree-group-label:first-of-type{ margin-top:24px; }
+
+  /* PROMOSI */
+  .promo-flex{ display:flex; gap:18px; flex-wrap:wrap; }
+  .promo-flex .card{ flex:1; min-width:220px; }
+
+  /* KERJASAMA */
+  .partner-card{ text-align:center; padding:24px 14px; }
+  .partner-logo{ width:64px; height:64px; border-radius:16px; background:var(--cream); margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; }
+
+  /* PEMBAYARAN */
+  .bayar-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:36px; align-items:center; }
+  .qris-card{ background:var(--paper); border-radius:18px; padding:20px; box-shadow:var(--shadow); text-align:center; max-width:320px; }
+  .qris-card img{ border-radius:12px; }
+  .qris-card .cap{ margin-top:12px; font-family:'Space Mono'; font-size:0.72rem; color:var(--forest-soft); }
+  .pay-item{ background:var(--paper); border-radius:14px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; border:1px solid var(--line); margin-bottom:12px; }
+  .pay-item h3{ font-size:0.92rem; font-weight:700; color:var(--forest); }
+  .pay-item p{ font-family:'Space Mono'; font-size:0.8rem; color:var(--leaf); margin-top:4px; }
+  .pay-item .tag{ font-family:'Space Mono'; font-size:0.65rem; background:var(--cream); padding:5px 10px; border-radius:999px; color:var(--forest-soft); }
+
+  /* POLICY / PENGADUAN */
+  .policy-list{ display:flex; flex-direction:column; gap:14px; }
+  .policy-item{ display:flex; gap:14px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .policy-item .num{ font-family:'Space Mono'; color:var(--leaf); font-weight:700; flex-shrink:0; }
+  .policy-item h3{ font-size:0.92rem; font-weight:700; }
+  .policy-item p{ font-size:0.85rem; color:var(--forest-soft); margin-top:3px; }
+
+  .flow-alur{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:18px; }
+  .flow-alur .step{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 16px; font-size:0.82rem; font-weight:600; }
+  .flow-alur .arrow{ color:var(--leaf); font-weight:700; }
+
+  /* KOMUNIKASI / MEDSOS */
+  .contact-link{
+    display:flex; align-items:center; gap:14px; background:var(--paper);
+    border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+    font-weight:600; margin-bottom:12px; transition:transform .15s ease, border-color .15s ease;
+  }
+  .contact-link:hover{ transform:translateX(4px); border-color:var(--leaf); }
+  .contact-link .ico{ width:36px; height:36px; border-radius:10px; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
+  .contact-link small{ display:block; font-weight:400; font-size:0.76rem; color:var(--forest-soft); font-family:'Space Mono'; }
+
+  .social-card{ background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .social-card .head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .social-card .head .ico{ width:36px; height:36px; border-radius:10px; background:var(--cream); display:flex; align-items:center; justify-content:center; }
+  .social-card h3{ font-size:0.95rem; }
+  .social-card p{ font-size:0.82rem; color:var(--forest-soft); }
+
+  /* LOKASI */
+  .lokasi-grid{ display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+  .info-row{ display:flex; gap:14px; align-items:flex-start; margin-bottom:18px; }
+  .info-row .ico{ font-size:1.15rem; width:36px; height:36px; border-radius:10px; background:var(--paper); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .info-row h3{ font-size:0.92rem; font-weight:700; color:var(--forest); }
+  .info-row p{ font-size:0.85rem; color:var(--forest-soft); margin-top:2px; }
+  .map-frame{ border-radius:18px; overflow:hidden; box-shadow:var(--shadow); }
+  .map-frame iframe{ width:100%; height:320px; border:0; display:block; }
+
+  footer{ background:var(--forest); color:rgba(246,241,228,0.6); padding:30px 44px; font-size:0.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  @media (max-width: 980px){
+    .sidebar{ transform:translateX(-100%); }
+    .sidebar.open{ transform:translateX(0); }
+    .sidebar-toggle{ display:block; }
+    main{ margin-left:0; max-width:100%; }
+    .grid-2, .grid-3, .grid-4, .bayar-grid, .lokasi-grid{ grid-template-columns:1fr; }
+    section{ padding:52px 22px; }
+    .topbar{ padding:16px 22px 16px 68px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="mark">🥥</span> Kelapa Seger</div>
+    <nav>
+      <a href="#pengenalan"><span class="num">01</span> Pengenalan</a>
+      <a href="#pricelist"><span class="num">02</span> Pricelist</a>
+      <a href="#dokumentasi"><span class="num">03</span> Dokumentasi / Database</a>
+      <a href="#ecommerce"><span class="num">04</span> E-Commerce</a>
+      <a href="#linktree"><span class="num">05</span> Linktree</a>
+      <a href="#promosi"><span class="num">06</span> Promosi</a>
+      <a href="#kerjasama"><span class="num">07</span> Kerjasama</a>
+      <a href="#pembayaran"><span class="num">08</span> Pembayaran</a>
+      <a href="#policy"><span class="num">09</span> Policy Usaha</a>
+      <a href="#pengaduan"><span class="num">10</span> Pengaduan</a>
+      <a href="#komunikasi"><span class="num">11</span> Alat Komunikasi</a>
+      <a href="#medsos"><span class="num">12</span> Media Sosial</a>
+      <a href="#lokasi"><span class="num">13</span> Lokasi Bisnis</a>
+    </nav>
+    <div class="sidebar-foot">© 2026 Kelapa Seger<br>From Nature, For You.</div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <h1>🥥 Website Usaha — Kelapa Seger</h1>
+      <a href="https://wa.me/6285263000915" class="btn-wa">Pesan via WhatsApp</a>
+    </div>
+
+    <!-- 01 PENGENALAN -->
+    <section id="pengenalan">
+      <span class="eyebrow">01 · Pengenalan</span>
+      <div class="hero-flex">
+        <div class="txt">
+          <h2 style="font-size:2.2rem;">Es Kelapa Muda,<br>Segar dari Alam.</h2>
+          <p style="margin-top:14px; color:var(--forest-soft);">
+            <strong>Kelapa Seger</strong> adalah usaha minuman es kelapa muda asli tanpa pemanis buatan.
+            Nama "Kelapa" mewakili bahan utama kami, sedangkan "Seger" menggambarkan rasa dan semangat
+            yang ingin kami bagikan — alami, ringan, dan bikin mood langsung membaik.
+          </p>
+          <div class="badge-trio">
+            <div>🥥 100% Kelapa Muda Asli</div>
+            <div>🍃 Tanpa Pemanis Buatan</div>
+            <div>❄️ Dingin & Menyegarkan</div>
+          </div>
+          <div class="moto-strip">
+            "From Nature, For You. Simple, Fresh, Real."
+            <span>— MOTO KELAPA SEGER</span>
+          </div>
+        </div>
+        <img src="assets/flyer-poster.png" alt="Poster Kelapa Seger">
+      </div>
+    </section>
+
+    <!-- 02 PRICELIST -->
+    <section id="pricelist">
+      <span class="eyebrow">02 · Pricelist</span>
+      <div class="section-head">
+        <h2>Daftar Harga Produk</h2>
+        <p>Tiga varian rasa, satu kesegaran yang sama.</p>
+      </div>
+      <div class="receipt">
+        <div class="receipt-head">
+          <div class="rk-name">🥥 Kelapa Seger</div>
+          <div class="rk-sub">RAK PRODUK — SUNGAI BANGEKK, KAMPUS 3</div>
+        </div>
+        <div class="receipt-row">
+          <div class="flavor-tag flavor-original">🥥</div>
+          <div class="receipt-item"><h3>Es Kelapa Muda Original</h3><p>Seger alami, manisnya pas!</p></div>
+          <div class="receipt-price">Rp10.000</div>
+        </div>
+        <div class="receipt-row">
+          <div class="flavor-tag flavor-nipis">🍋</div>
+          <div class="receipt-item"><h3>Es Kelapa Jeruk Nipis</h3><p>Seger + asamnya nampol!</p></div>
+          <div class="receipt-price">Rp12.000</div>
+        </div>
+        <div class="receipt-row">
+          <div class="flavor-tag flavor-madu">🍯</div>
+          <div class="receipt-item"><h3>Es Kelapa Madu</h3><p>Alami manis, bikin nagih!</p></div>
+          <div class="receipt-price">Rp13.000</div>
+        </div>
+        <div class="nib-strip">NIB USAHA: <a href="https://drive.google.com/file/d/1m0urIYVoPmmdU-ztaPbDFkq3BqUIsc2D/view?usp=drivesdk" target="_blank" style="color:var(--leaf); text-decoration:underline;">https://drive.google.com/file/d/1m0urIYVoPmmdU-ztaPbDFkq3BqUIsc2D/view?usp=drivesdk</a></div>
+      </div>
+    </section>
+
+    <!-- 03 DOKUMENTASI / DATABASE -->
+    <section id="dokumentasi">
+      <span class="eyebrow">03 · Dokumentasi / Database</span>
+      <div class="section-head">
+        <h2>Dokumentasi Usaha & Database Konsumen</h2>
+        <p>Video proses usaha dan bukti transaksi pelanggan.</p>
+      </div>
+      <h3 style="margin-bottom:14px; font-size:1rem;">🎬 Dokumentasi Video (YouTube)</h3>
+      <div class="grid grid-3">
+        <div class="video-slot">
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/WaTv0CnWn2E" title="Proses Pembuatan" frameborder="0" allowfullscreen style="border-radius:14px;"></iframe>
+        </div>
+        <div class="video-slot">
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/GANTI_ID_VIDEO_2" title="Penjelasan Produk" frameborder="0" allowfullscreen style="border-radius:14px;"></iframe>
+        </div>
+        <div class="video-slot">
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/GANTI_ID_VIDEO_3" title="Testimoni Pembeli" frameborder="0" allowfullscreen style="border-radius:14px;"></iframe>
+        </div>
+      </div>
+      <div class="placeholder-note">Ganti <code>GANTI_ID_VIDEO_2</code>, <code>GANTI_ID_VIDEO_3</code> di atas dengan ID video YouTube lainnya.</div>
+
+      <h3 style="margin:36px 0 14px; font-size:1rem;">🗂️ Database Konsumen</h3>
+      <table class="db-table">
+        <tr><th>Nama Konsume
+          </th><th>No. Konsumen</th><th>Bukti Pembelian</th><th>Foto Transaksi</th></tr>
+        <tr><td>[Nama Pelanggan]</td><td>[No. HP]</td><td>[Link/Screenshot Struk]</td><td>[Link Foto]</td></tr>
+      </table>
+      <div class="placeholder-note">Tambahkan minimal 1 baris data konsumen asli (foto pembelian, nama, nomor, bukti transaksi) sesuai ketentuan tugas.</div>
+    </section>
+
+    <!-- 04 ECOMMERCE -->
+    <section id="ecommerce">
+      <span class="eyebrow">04 · E-Commerce & Pengiriman</span>
+      <div class="section-head">
+        <h2>Tersedia di E-Commerce & Layanan Antar</h2>
+        <p>Pesan lewat aplikasi favoritmu atau layanan kurir resmi.</p>
+      </div>
+      <div class="grid grid-4">
+        <a class="card ecom-card" href="https://www.tokopedia.com/es-muda-kelapa/es-kelapa-muda-fresh-enak-1736353932475335855" target="_blank">
+          <div class="logo-txt">Tokopedia</div><div class="status">https://www.tokopedia.com/es-muda-kelapa/es-kelapa-muda-fresh-enak-1736353932475335855</div>
+        </a>
+        <a class="card ecom-card" href="https://id.shp.ee/zH4RGn5m" target="_blank">
+          <div class="logo-txt">Shopee</div><div class="status">https://id.shp.ee/zH4RGn5m</div>
+        </a>
+        <a class="card ecom-card" href="https://s.lazada.co.id/s.ZL3Gf0?c=w&t=p-i6CtSxa-sC9ctO0" target="_blank">
+          <div class="logo-txt">Lazada</div><div class="status">https://s.lazada.co.id/s.ZL3Gf0?c=w&t=p-i6CtSxa-sC9ctO0</div>
+        </a>
+        <div class="card ecom-card"><div class="logo-txt">GoFood / GrabFood</div><div class="status">Aktif ✔</div></div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="n">01</div>Pesan lewat aplikasi / WhatsApp</div>
+        <div class="flow-step"><div class="n">02</div>Konfirmasi & pembayaran</div>
+        <div class="flow-step"><div class="n">03</div>Produk dikemas rapi & higienis</div>
+        <div class="flow-step"><div class="n">04</div>Dikirim via kurir / COD / GoFood</div>
+      </div>
+    </section>
+
+    <!-- 05 LINKTREE -->
+    <section id="linktree">
+      <span class="eyebrow">05 · Linktree</span>
+      <div class="section-head">
+        <h2>Semua Link Kelapa Seger</h2>
+        <p>Kumpulan tautan resmi, dikelompokkan untuk usaha dan untuk pengelola.</p>
+      </div>
+
+      <div class="linktree-phone">
+        <div class="avatar">🥥</div>
+        <h3>Kelapa Seger</h3>
+        <p>@kelapaseger.id</p>
+
+        <div class="linktree-group-label">Untuk Usaha</div>
+        <div class="linktree-links">
+          <a href="#pengenalan">🌐 <span>Website Usaha</span></a>
+          <a href="#pricelist">📋 <span>Menu & Harga</span></a>
+          <a href="https://wa.me/62895329157558" target="_blank">🥥 <span>Pesan Es Kelapa Muda</span></a>
+          <a href="https://goo.gl/maps/qnU9x5fcAjRqvTT16?g_st=aw" target="_blank">📍 <span>Lokasi Kami (Google Maps)</span></a>
+          <a href="#pembayaran">💳 <span>Info Pembayaran</span></a>
+        </div>
+
+        <div class="linktree-group-label">Untuk Pengelola</div>
+        <div class="linktree-links">
+          <a href="https://wa.me/62895329157558" target="_blank">💬 <span>WhatsApp Bisnis</span></a>
+          <a href="https://www.instagram.com/al.f.rahman.397?igsh=N3JyeW8xeTh0OHgx" target="_blank">📷 <span>Instagram</span></a>
+          <a href="https://www.facebook.com/al.f.rahman.397?mibextid=rS40aB7S9Ucbxw6v" target="_blank">📘 <span>Facebook</span></a>
+          <a href="https://tiktok.com/@alfajrirahman8" target="_blank">🎵 <span>TikTok</span></a>
+          <a href="https://www.youtube.com/@AlfajriRahman-f5o" target="_blank">▶️ <span>YouTube</span></a>
+          <a href="mailto:rahmanalfajri537@gmail.com">✉️ <span>Email Bisnis</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 PROMOSI -->
+    <section id="promosi">
+      <span class="eyebrow">06 · Promosi & Pemasaran</span>
+      <div class="section-head">
+        <h2>Promosi Usaha</h2>
+        <p>Gabungan promosi offline dan online untuk menjangkau lebih banyak pelanggan.</p>
+      </div>
+      <div class="promo-flex">
+        <div class="card">
+          <h3 style="font-size:0.95rem;">📍 Promosi Offline</h3>
+          <p style="font-size:0.85rem; color:var(--forest-soft); margin-top:6px;">Spanduk lokasi, banner harga, dan promo langsung di booth Sungai Bangekk, Kampus 3.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:0.95rem;">📱 Promosi Online</h3>
+          <p style="font-size:0.85rem; color:var(--forest-soft); margin-top:6px;">Konten Instagram & TikTok, promo bundling, dan diskon member komunitas.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:0.95rem;">🎥 Video Iklan</h3>
+          <p style="font-size:0.85rem; color:var(--forest-soft); margin-top:6px;">[tempel link video iklan — wajib memuat nama usaha & kontak person]</p>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top:22px;">
+        <div class="video-slot">▶ Video Perkenalan Usaha</div>
+        <div class="video-slot">▶ Video Moto Usaha</div>
+        <div class="video-slot">▶ Video Promosi</div>
+      </div>
+    </section>
+
+    <!-- 07 KERJASAMA -->
+    <section id="kerjasama">
+      <span class="eyebrow">07 · Kerjasama</span>
+      <div class="section-head">
+        <h2>Mitra Kerjasama</h2>
+        <p>Kolaborasi dengan pihak lain untuk mendukung operasional usaha.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card partner-card">
+          <div class="partner-logo">🛵</div>
+          <h3 style="font-size:0.9rem;">[Nama Mitra]</h3>
+          <p style="font-size:0.8rem; color:var(--forest-soft); margin-top:4px;">Kerjasama: Layanan Pengantaran</p>
+        </div>
+        <div class="card partner-card">
+          <div class="partner-logo">🥥</div>
+          <h3 style="font-size:0.9rem;">[Nama Mitra]</h3>
+          <p style="font-size:0.8rem; color:var(--forest-soft); margin-top:4px;">Kerjasama: Supplier Kelapa Muda</p>
+        </div>
+        <div class="card partner-card">
+          <div class="partner-logo">🏫</div>
+          <h3 style="font-size:0.9rem;">[Nama Mitra]</h3>
+          <p style="font-size:0.8rem; color:var(--forest-soft); margin-top:4px;">Kerjasama: Event Kampus</p>
+        </div>
+      </div>
+      <div class="placeholder-note">Ganti nama, logo, dan bentuk kerjasama di atas dengan mitra usaha yang sebenarnya.</div>
+    </section>
+
+    <!-- 08 PEMBAYARAN -->
+    <section id="pembayaran">
+      <span class="eyebrow">08 · Pembayaran</span>
+      <div class="section-head">
+        <h2>Metode Pembayaran</h2>
+        <p>Cash, transfer bank syariah, atau QRIS — semua bisa.</p>
+      </div>
+      <div class="bayar-grid">
+        <div class="qris-card">
+          <img src="assets/qris-payment.png" alt="QRIS Kelapa Seger">
+          <div class="cap">Scan QRIS ini pakai aplikasi bank / e-wallet favoritmu</div>
+        </div>
+        <div>
+          <div class="pay-item">
+            <div><h3>Cash / Offline</h3><p>Langsung di lokasi — Sungai Bangekk, Kampus 3</p></div>
+            <span class="tag">COD</span>
+          </div>
+          <div class="pay-item">
+            <div><h3>Transfer Bank Syariah</h3><p>BSI — 7264670505</p></div>
+            <span class="tag">a.n Kelapa Seger</span>
+          </div>
+          <div class="pay-item">
+            <div><h3>QRIS</h3><p>NMID: ID1026541791673</p></div>
+            <span class="tag">Satu QRIS Untuk Semua</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 POLICY USAHA -->
+    <section id="policy">
+      <span class="eyebrow">09 · Policy Usaha</span>
+      <div class="section-head">
+        <h2>Aturan & Kebijakan Usaha</h2>
+        <p>Transparansi aturan agar pelanggan nyaman bertransaksi.</p>
+      </div>
+      <div class="policy-list">
+        <div class="policy-item"><div class="num">01</div><div><h3>Deskripsi Usaha</h3><p>Kelapa Seger menjual es kelapa muda asli segar tanpa pemanis buatan, tersedia offline dan online.</p></div></div>
+        <div class="policy-item"><div class="num">02</div><div><h3>Aturan Pemesanan</h3><p>Pemesanan via WhatsApp/aplikasi, konfirmasi pembayaran sebelum produk diproses.</p></div></div>
+        <div class="policy-item"><div class="num">03</div><div><h3>Return / Pengembalian</h3><p>Komplain kualitas produk dapat diajukan maksimal 1 jam setelah diterima dengan bukti foto.</p></div></div>
+        <div class="policy-item"><div class="num">04</div><div><h3>Kontak Person</h3><p>WhatsApp Bisnis: +62 852-6300-0915</p></div></div>
+        <div class="policy-item"><div class="num">05</div><div><h3>Layanan Tanggapan</h3><p>Respon pesan dalam 1x24 jam pada jam operasional (09.00–21.00).</p></div></div>
+      </div>
+    </section>
+
+    <!-- 10 PENGADUAN -->
+    <section id="pengaduan">
+      <span class="eyebrow">10 · Pengaduan</span>
+      <div class="section-head">
+        <h2>Layanan Pengaduan</h2>
+        <p>Kami terbuka terhadap masukan dan keluhan pelanggan.</p>
+      </div>
+      <div class="card">
+        <p style="font-size:0.9rem;"><strong>Petugas Pengaduan:</strong> [Nama Petugas / Admin]</p>
+        <div class="flow-alur">
+          <div class="step">1. Kirim Keluhan</div><div class="arrow">→</div>
+          <div class="step">2. Verifikasi Bukti</div><div class="arrow">→</div>
+          <div class="step">3. Tindak Lanjut</div><div class="arrow">→</div>
+          <div class="step">4. Solusi / Kompensasi</div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--forest-soft); margin-top:16px;">
+          <strong>Kontak Pengaduan:</strong> +62 852-6300-0915 (WhatsApp) &nbsp;|&nbsp;
+          <strong>Estimasi Respon:</strong> maksimal 1x24 jam
+        </p>
+      </div>
+    </section>
+
+    <!-- 11 ALAT KOMUNIKASI -->
+    <section id="komunikasi">
+      <span class="eyebrow">11 · Alat Komunikasi</span>
+      <div class="section-head">
+        <h2>Hubungi Kami</h2>
+        <p>Beberapa kanal komunikasi resmi Kelapa Seger.</p>
+      </div>
+      <a class="contact-link" href="https://wa.me/6285263000915">
+        <span class="ico">💬</span><span>WhatsApp Bisnis<br><small>+62 852-6300-0915</small></span>
+      </a>
+      <a class="contact-link" href="mailto:kelapaseger.id@gmail.com">
+        <span class="ico">✉️</span><span>Email Bisnis<br><small>kelapaseger.id@gmail.com (lengkapi email asli)</small></span>
+      </a>
+      <a class="contact-link" href="tel:6285263000915">
+        <span class="ico">📞</span><span>No. HP<br><small>+62 852-6300-0915</small></span>
+      </a>
+      <a class="contact-link" href="#lokasi">
+        <span class="ico">📍</span><span>Alamat Offline & Online<br><small>Sungai Bangekk, Kampus 3 · @kelapaseger.id</small></span>
+      </a>
+    </section>
+
+    <!-- 12 MEDIA SOSIAL -->
+    <section id="medsos">
+      <span class="eyebrow">12 · Media Sosial</span>
+      <div class="section-head">
+        <h2>Ikuti Kelapa Seger</h2>
+        <p>Update produk, promo, dan aktivitas usaha kami.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="social-card">
+          <div class="head"><div class="ico">📷</div><h3>Instagram</h3></div>
+          <p>@kelapaseger.id — foto produk, promo, testimoni pelanggan.</p>
+        </div>
+        <div class="social-card">
+          <div class="head"><div class="ico">🎵</div><h3>TikTok</h3></div>
+          <p>@kelapaseger.id — video proses & konten promosi.</p>
+        </div>
+        <div class="social-card">
+          <div class="head"><div class="ico">💬</div><h3>WhatsApp</h3></div>
+          <p>+62 852-6300-0915 — pemesanan langsung & informasi produk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 LOKASI BISNIS -->
+    <section id="lokasi">
+      <span class="eyebrow">13 · Lokasi Bisnis</span>
+      <div class="section-head">
+        <h2>Kunjungi Kami</h2>
+        <p>Dekat, seger, gampang dijangkau — persis di sebelah Kampus 3.</p>
+      </div>
+      <div class="lokasi-grid">
+        <div>
+          <div class="info-row"><div class="ico">📍</div><div><h3>Alamat</h3><p>Sungai Bangekk, Kampus 3</p></div></div>
+          <div class="info-row"><div class="ico">🕘</div><div><h3>Jam Buka</h3><p>Setiap hari, 09.00 – 21.00</p></div></div>
+          <div class="info-row"><div class="ico">🛵</div><div><h3>Tersedia di</h3><p>GoFood & GrabFood</p></div></div>
+          <div class="info-row"><div class="ico">📅</div><div><h3>Tanggal Disahkan Usaha</h3><p>[isi tanggal legalitas usaha]</p></div></div>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=Sungai%20Bangekk%20Kampus%203&output=embed" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Kelapa Seger. From Nature, For You.</span>
+      <span>#KelapaSegerEveryday</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('sidebarToggle');
+  const overlay = document.getElementById('sidebarOverlay');
+  function closeSidebar(){ sidebar.classList.remove('open'); overlay.style.display='none'; }
+  toggle.addEventListener('click', ()=>{
+    sidebar.classList.toggle('open');
+    overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+  });
+  overlay.addEventListener('click', closeSidebar);
+  document.querySelectorAll('.sidebar nav a').forEach(a=>{
+    a.addEventListener('click', closeSidebar);
+  });
+
+  // scroll-spy
+  const links = document.querySelectorAll('.sidebar nav a');
+  const sections = document.querySelectorAll('main section');
+  const spy = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active = document.querySelector('.sidebar nav a[href="#'+entry.target.id+'"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s=> spy.observe(s));
+</script>
+
+</body>
+</html>
